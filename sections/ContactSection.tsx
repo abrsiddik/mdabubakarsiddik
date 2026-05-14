@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/lib/site";
-import { submitWeb3Form } from "@/lib/web3forms";
+import { submitContactForm } from "@/lib/web3forms";
 import { cn } from "@/lib/utils";
 
 type FormState = "idle" | "sending" | "sent" | "error";
@@ -43,7 +43,7 @@ export function ContactSection() {
     setState("sending");
     setErrorMessage("");
 
-    const result = await submitWeb3Form({
+    const result = await submitContactForm({
       name,
       email,
       message,
