@@ -2,28 +2,24 @@ import { NextResponse } from "next/server";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
+/**
+ * Last resort if `WEB3FORMS_ACCESS_KEY` / `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
+ * are not set on the host (e.g. Vercel). Prefer setting the env var and
+ * restricting the key by domain in the Web3Forms dashboard.
+ */
+const FALLBACK_WEB3FORMS_ACCESS_KEY =
+  "b3dfb7a8-f9fb-4647-bb7d-28fe51d4e996";
+
 function getAccessKey(): string {
   return (
     process.env.WEB3FORMS_ACCESS_KEY?.trim() ||
     process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||
-    ""
+    FALLBACK_WEB3FORMS_ACCESS_KEY
   );
 }
 
 export async function POST(request: Request) {
   const access_key = getAccessKey();
-  if (!access_key) {
-    return NextResponse.json(
-      {
-        success: false,
-        message:
-          "Contact form is not configured on the server. In your host (e.g. Vercel → Project → Settings → Environment Variables), add WEB3FORMS_ACCESS_KEY with your Web3Forms access key, then redeploy. You can also use NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY.",
-      },
-      { status: 503 },
-    );
-  }
-
-  let json: unknown;
   try {
     json = await request.json();
   } catch {
