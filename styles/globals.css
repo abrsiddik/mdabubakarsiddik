@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+
+  --color-midnight: #0a0f1a;
+  --color-charcoal: #111827;
+  --color-abyss: #050810;
+
+  --shadow-glow-cyan: 0 0 60px rgba(34, 211, 238, 0.18);
+  --shadow-glow-soft: 0 0 80px rgba(56, 189, 248, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-abyss text-slate-100 antialiased selection:bg-cyan-500/25 selection:text-cyan-100;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-cyan-400/80;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility glass-panel {
+  @apply border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl;
+}
+
+@utility glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.12),
+    0 0 40px rgba(34, 211, 238, 0.08);
+}
