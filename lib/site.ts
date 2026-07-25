@@ -30,9 +30,22 @@ export const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#journey", label: "Journey" },
   { href: "#academic", label: "Academic" },
+  { href: "#certificates", label: "Certificates" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ] as const;
+
+export type Certificate = {
+  id: string;
+  title: string;
+  issuer: string;
+  issued: string;
+  /** Preview / lightbox image under `public/` */
+  image: string;
+  /** Optional PDF or credential URL */
+  credentialUrl?: string;
+  accent: "cyan" | "violet" | "emerald" | "amber";
+};
 
 export type SkillCategory = {
   title: string;
@@ -173,6 +186,18 @@ export const creatorJourney = [
     body: "Every cut, color grade, and caption becomes part of a larger emotional arc.",
   },
 ] as const;
+
+export const certificates: Certificate[] = [
+  {
+    id: "ibm-python",
+    title: "Python for Data Science, AI & Development",
+    issuer: "IBM",
+    issued: "2024",
+    image: "/certificates/ibm-python.jpg",
+    credentialUrl: "/certificates/ibm-python.pdf",
+    accent: "cyan",
+  },
+];
 
 export const experiences = [
   {

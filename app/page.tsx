@@ -1,6 +1,7 @@
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { AboutSection } from "@/sections/AboutSection";
 import { AcademicTreeSection } from "@/sections/AcademicTreeSection";
+import { CertificatesSection } from "@/sections/CertificatesSection";
 import { ContactSection } from "@/sections/ContactSection";
 import { ExperienceSection } from "@/sections/ExperienceSection";
 import { FeaturedProjectsSection } from "@/sections/FeaturedProjectsSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <FeaturedProjectsSection />
       <JourneySection />
       <AcademicTreeSection />
+      <CertificatesSection />
       <ExperienceSection />
       <ContactSection />
       <FooterSection />
