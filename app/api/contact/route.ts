@@ -20,6 +20,8 @@ function getAccessKey(): string {
 
 export async function POST(request: Request) {
   const access_key = getAccessKey();
+
+  let json: unknown;
   try {
     json = await request.json();
   } catch {
